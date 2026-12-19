@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Développeur Shopify (Liquid) &amp; Next.js</title>
+<meta name="description" content="Reproductions complètes de boutiques e-commerce et thèmes Shopify Online Store 2.0 en Liquid, livrés vite grâce à un workflow assisté par IA. Démos en ligne et code source.">
+<link rel="canonical" href="https://hydrowellbico-code.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio — Développeur Shopify (Liquid) &amp; Next.js">
+<meta property="og:description" content="10 projets e-commerce : thèmes Shopify OS 2.0 en Liquid et reproductions Next.js, avec démos et code source.">
+<meta property="og:url" content="https://hydrowellbico-code.github.io/">
+<meta property="og:image" content="https://hydrowellbico-code.github.io/img/og.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#172033">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projets">Aller aux projets</a>
+
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <h1>Portfolio — Développeur Shopify (Liquid) &amp; Next.js</h1>
+      <p class="lede">Je reproduis des boutiques e-commerce complètes et je construis des thèmes Shopify Online Store 2.0 en Liquid. Un workflow assisté par IA (Claude Code) me permet de livrer vite, sans sacrifier la fidélité au design ni la propreté du code.</p>
+      <p class="hero__links">
+        <a class="btn btn--solid" href="#projets">Voir les 10 projets</a>
+        <a class="btn" href="https://github.com/hydrowellbico-code">Profil GitHub</a>
+      </p>
+    </div>
+    <figure class="code" aria-label="Extrait de section Liquid">
+      <figcaption>sections/product-benefits.liquid</figcaption>
+<pre><code><span class="t">{%- for block in section.blocks -%}</span>
+  &lt;li {{ block.shopify_attributes }}&gt;
+    <span class="t">{%- if block.settings.icon != blank -%}</span>
+      {{ block.settings.icon
+         | image_url: width: 64
+         | image_tag: loading: 'lazy' }}
+    <span class="t">{%- endif -%}</span>
+    {{ block.settings.text }}
+  &lt;/li&gt;
+<span class="t">{%- endfor -%}</span>
+
+<span class="t">{% schema %}</span>
+{ "name": "Avantages produit",
+  "blocks": [{ "type": "benefit",
+    "settings": [
+      { "type": "image_picker", "id": "icon" },
+      { "type": "inline_richtext", "id": "text" }
+  ]}],
+  "presets": [{ "name": "Avantages produit" }] }
+<span class="t">{% endschema %}</span></code></pre>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">Compétences</h2>
+      <dl class="skills__list">
+        <div><dt>Shopify Liquid</dt><dd>Sections, snippets, blocks, schémas, templates JSON, métachamps et métaobjets.</dd></div>
+        <div><dt>Admin GraphQL</dt><dd>Import de catalogues, produits et variantes, collections, médias.</dd></div>
+        <div><dt>Next.js, React, TypeScript</dt><dd>Sites statiques et applications, composants réutilisables.</dd></div>
+        <div><dt>Intégration pixel-perfect</dt><dd>Reproduction fidèle d’une maquette ou d’un site existant, desktop et mobile.</dd></div>
+        <div><dt>Multilingue</dt><dd>Versions localisées complètes, par exemple en allemand (DE, EUR).</dd></div>
+        <div><dt>Optimisation</dt><dd>Images responsives, chargement différé, poids de page maîtrisé.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="projects" id="projets" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title">Projets</h2>
+      <p class="projects__intro">Chaque projet a une démo en ligne et son code source sur GitHub.</p>
+      <ul class="grid">
+        <li class="card">
+          <img src="img/agende-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction Agende" loading="lazy">
+          <h3>Agende</h3>
+          <p>Boutique d’agendas personnalisables, avec configurateur produit en cinq étapes.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>TypeScript</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/agende-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/agende-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/senso-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction Senso" loading="lazy">
+          <h3>Senso</h3>
+          <p>Boutique de chaussures : nouveautés, collections et fiches produit.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>TypeScript</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/senso-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/senso-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/risebands-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction RiseBands" loading="lazy">
+          <h3>RiseBands</h3>
+          <p>Reproduction complète de la boutique : accueil, collections et fiche produit.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>TypeScript</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/risebands-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/risebands-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/popcornpens-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction PopcornPens" loading="lazy">
+          <h3>PopcornPens</h3>
+          <p>Reproduction complète de la boutique, sélecteur de variantes compris.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>TypeScript</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/popcornpens-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/popcornpens-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/cherry-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction Cherry" loading="lazy">
+          <h3>Cherry</h3>
+          <p>Boutique de soutiens-gorge : collections, fiche produit avec tailles et couleurs.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>TypeScript</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/cherry-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/cherry-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/getfitcherries-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction GetFitCherries" loading="lazy">
+          <h3>GetFitCherries</h3>
+          <p>Reproduction complète de la boutique : accueil, collections et fiche produit.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>TypeScript</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/getfitcherries-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/getfitcherries-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/pepper-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction Pepper" loading="lazy">
+          <h3>Pepper</h3>
+          <p>Boutique de lingerie à large catalogue, navigation par collections.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>TypeScript</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/pepper-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/pepper-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/kittyspout-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction KittySpout" loading="lazy">
+          <h3>KittySpout</h3>
+          <p>Fontaine à eau pour chats, avec une version allemande complète (DE, EUR).</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>Multilingue</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/kittyspout-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/kittyspout-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card">
+          <img src="img/doggyspout-demo.jpg" width="800" height="500" alt="Page d’accueil de la reproduction DoggySpout" loading="lazy">
+          <h3>DoggySpout</h3>
+          <p>Boutique sœur pour chiens, elle aussi disponible en allemand.</p>
+          <p class="stack"><span>Liquid</span><span>Next.js</span><span>Multilingue</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://hydrowellbico-code.github.io/doggyspout-demo/">Voir le site</a><a class="btn" href="https://github.com/hydrowellbico-code/doggyspout-demo">Voir le code (Liquid)</a></p>
+        </li>
+        <li class="card card--theme">
+          <img src="img/merrycrate-theme.jpg" width="800" height="500" alt="Page d’accueil du thème MerryCrate" loading="lazy">
+          <h3>MerryCrate, thème Liquid</h3>
+          <p>Thème Shopify OS 2.0 complet pour une boutique de Noël : sections, blocks et templates JSON.</p>
+          <p class="stack"><span>Liquid</span><span>OS 2.0</span><span>Templates JSON</span></p>
+          <p class="actions"><a class="btn btn--solid" href="https://github.com/hydrowellbico-code/merrycrate-theme">Voir le thème</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Les reproductions sont réalisées à des fins de démonstration ; les marques et contenus appartiennent à leurs propriétaires.</p>
+    <p><a href="https://github.com/hydrowellbico-code">github.com/hydrowellbico-code</a></p>
+  </div>
+</footer>
+</body>
+</html>
